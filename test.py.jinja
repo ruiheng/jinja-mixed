@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""
+Test Python file with Jinja templates
+This demonstrates Jinja syntax highlighting within Python strings and comments
+"""
+
+import os
+import sys
+from typing import Dict, List, Any
+
+# Configuration with Jinja template variables
+CONFIG = {
+    'database_url': "{{ database_url }}",
+    'secret_key': "{{ secret_key }}",
+    'debug': {{ debug | lower }},
+    'port': {{ port | default(8000) }},
+}
+
+def generate_html_template() -> str:
+    """Generate HTML template with Jinja syntax"""
+    template = """
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>{{ page_title }}</title>
+    </head>
+    <body>
+        <h1>{{ heading }}</h1>
+        {% if user %}
+        <p>Welcome, {{ user.name }}!</p>
+        {% else %}
+        <p>Please log in</p>
+        {% endif %}
+        
+        <ul>
+        {% for item in items %}
+            <li>{{ item.name }} - {{ item.price }}</li>
+        {% endfor %}
+        </ul>
+    </body>
+    </html>
+    """
+    return template
+
+def generate_email_template() -> str:
+    """Email template with Jinja variables"""
+    return """
+    Dear {{ recipient.name }},
+    
+    Thank you for your order #{{ order.id }}.
+    
+    Order Details:
+    {% for item in order.items %}
+    - {{ item.name }} ({{ item.quantity }}x) - ${{ item.total }}
+    {% endfor %}
+    
+    Total: ${{ order.total }}
+    
+    {# Internal comment: This template is for order confirmations #}
+    
+    Best regards,
+    {{ company.name }}
+    """
+
+class TemplateProcessor:
+    """Process templates with Jinja syntax"""
+    
+    def __init__(self, config: Dict[str, Any]):
+        self.config = config
+        # Template string with Jinja: "Server running on {{ host }}:{{ port }}"
+        self.status_template = "Server status: {{ status }} on {{ host }}:{{ port }}"
+    
+    def process_user_template(self, user_data: Dict[str, Any]) -> str:
+        """Process user-specific template"""
+        template = """
+        User Profile:
+        Name: {{ user.full_name }}
+        Email: {{ user.email }}
+        
+        {% if user.is_premium %}
+        Premium Features Available:
+        {% for feature in premium_features %}
+        - {{ feature.name }}: {{ feature.description }}
+        {% endfor %}
+        {% endif %}
+        
+        {# TODO: Add more user fields {{ user.last_login }} #}
+        """
+        return template
+    
+    def generate_sql_query(self, table_name: str) -> str:
+        """Generate SQL with template variables"""
+        # This is a regular Python comment with Jinja: {{ table_name }}
+        query = f"""
+        SELECT * FROM {table_name}
+        WHERE status = '{{ status }}'
+        AND created_at > '{{ start_date }}'
+        {% if filters %}
+        {% for filter in filters %}
+        AND {{ filter.column }} {{ filter.operator }} '{{ filter.value }}'
+        {% endfor %}
+        {% endif %}
+        ORDER BY {{ sort_field }} {{ sort_order }}
+        LIMIT {{ limit }}
+        """
+        return query
+
+def main():
+    """Main function with template processing"""
+    # Initialize with template values: {{ app_name }}
+    processor = TemplateProcessor(CONFIG)
+    
+    # Log message with Jinja template: "Starting {{ app_name }} v{{ version }}"
+    print("Starting application with config: {{ app_name }}")
+    
+    # Multi-line string with Jinja
+    welcome_message = """
+    Welcome to {{ app_name }}!
+    
+    {% if is_first_run %}
+    This appears to be your first time running the application.
+    {% endif %}
+    
+    Available commands:
+    {% for command in commands %}
+    - {{ command.name }}: {{ command.description }}
+    {% endfor %}
+    """
+    
+    print(welcome_message)
+
+if __name__ == "__main__":
+    # Comment with Jinja variable: Starting server on {{ host }}:{{ port }}
+    main()

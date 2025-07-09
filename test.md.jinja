@@ -1,0 +1,59 @@
+# Test Markdown with Jinja
+
+This is a test file for **markdown.jinja** syntax highlighting.
+
+## Variables
+
+Hello {{ name }}! Welcome to {{ site_name }}.
+
+## Conditionals
+
+{% if user.is_authenticated %}
+- User is logged in
+- Username: {{ user.username }}
+{% else %}
+- Please [login]({{ login_url }})
+{% endif %}
+
+## Loops
+
+### Product List
+
+{% for product in products %}
+- **{{ product.name }}** - ${{ product.price }}
+  {% if product.on_sale %}
+  - *On Sale!* 
+  {% endif %}
+{% endfor %}
+
+## Code Blocks
+
+```python
+# This is still markdown code block
+def hello():
+    return "{{ greeting }}"
+```
+
+## Comments
+
+{# This is a Jinja comment #}
+<!-- This is an HTML comment -->
+
+## Nested Templates
+
+{% extends "base.html" %}
+
+{% block content %}
+## {{ page_title }}
+
+{{ page_content | markdown }}
+{% endblock %}
+
+## Table Example
+
+| Name | Value |
+|------|-------|
+| {{ item.name }} | {{ item.value }} |
+{% for row in table_data %}
+| {{ row.name }} | {{ row.value }} |
+{% endfor %}

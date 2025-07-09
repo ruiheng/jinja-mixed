@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} - {{ site_name }}</title>
+    <style>
+        .highlight { color: {{ theme.primary_color }}; }
+        .container { max-width: {{ layout.max_width }}px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>{{ site_name }}</h1>
+        <nav>
+            <ul>
+                {% for item in navigation %}
+                <li>
+                    <a href="{{ item.url }}" 
+                       {% if item.active %}class="active"{% endif %}>
+                        {{ item.title }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>{{ page_title }}</h2>
+        
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {{ message.type }}">
+                {{ message.text }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <section>
+            <p>Welcome, {{ user.name }}!</p>
+            <p>You have {{ user.notifications|length }} notifications.</p>
+        </section>
+
+        {% block content %}
+        <div class="content">
+            {{ content | safe }}
+        </div>
+        {% endblock %}
+
+        <aside>
+            <h3>Recent Posts</h3>
+            <ul>
+                {% for post in recent_posts %}
+                <li>
+                    <a href="/posts/{{ post.id }}">{{ post.title }}</a>
+                    <small>{{ post.date | dateformat }}</small>
+                </li>
+                {% endfor %}
+            </ul>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; {{ current_year }} {{ site_name }}. All rights reserved.</p>
+        {# This is a Jinja comment in HTML #}
+        <!-- This is an HTML comment -->
+    </footer>
+
+    <script>
+        // JavaScript with Jinja variables
+        const config = {
+            apiUrl: "{{ api_url }}",
+            userId: {{ user.id }},
+            debug: {{ debug | lower }}
+        };
+
+        {% if user.is_admin %}
+        console.log("Admin user detected");
+        {% endif %}
+    </script>
+</body>
+</html>
