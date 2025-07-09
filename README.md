@@ -144,7 +144,7 @@ def generate_template():
 
 ## Treesitter Support
 
-If you have `nvim-treesitter` installed, the plugin provides injection queries for enhanced syntax highlighting:
+The plugin provides full Treesitter support with injection queries for all three mixed file types. If you have `nvim-treesitter` installed:
 
 ```lua
 require('nvim-treesitter.configs').setup {
@@ -152,8 +152,47 @@ require('nvim-treesitter.configs').setup {
     enable = true,
   },
   -- Ensure these parsers are installed
-  ensure_installed = { "markdown", "html", "python", "jinja" },
+  ensure_installed = { "markdown", "markdown_inline", "html", "python", "jinja" },
 }
+```
+
+### Treesitter vs Traditional Syntax
+
+The plugin supports both highlighting systems and will automatically use the best available option:
+
+- **Treesitter** (preferred): More accurate parsing, better performance, modern approach
+- **Traditional syntax** (fallback): Used when Treesitter is not available or disabled
+
+**Default behavior:**
+- If `nvim-treesitter` is installed and parsers are available → Treesitter highlighting
+- If Treesitter is not available → Traditional syntax highlighting
+- Both can work together (Treesitter for structure, traditional for fallback)
+
+**Manual control:**
+
+```vim
+" Force disable Treesitter (use traditional syntax only)
+:TSBufDisable highlight
+
+" Re-enable Treesitter
+:TSBufEnable highlight
+
+" Check current status
+:TSBufToggle highlight
+```
+
+**Configuration for automatic Treesitter:**
+
+```lua
+-- Ensure treesitter is enabled for jinja mixed files
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "markdown_jinja", "html_jinja", "python_jinja" },
+  callback = function()
+    if vim.fn.exists(":TSBufEnable") == 2 then
+      vim.cmd("TSBufEnable highlight")
+    end
+  end,
+})
 ```
 
 ## Testing
